@@ -58,11 +58,31 @@ class ClaudeCodeBot:
 
         builder.concurrent_updates(StopAwareUpdateProcessor())
 
-        # Configure connection settings
-        builder.connect_timeout(30)
-        builder.read_timeout(30)
-        builder.write_timeout(30)
-        builder.pool_timeout(30)
+        if self.settings.telegram_proxy_url:
+            from telegram.request import HTTPXRequest
+
+            proxy = self.settings.telegram_proxy_url
+            builder.request(HTTPXRequest(
+                proxy=proxy,
+                connect_timeout=30,
+                read_timeout=30,
+                write_timeout=30,
+                pool_timeout=30,
+            ))
+            builder.get_updates_request(HTTPXRequest(
+                proxy=proxy,
+                connect_timeout=30,
+                read_timeout=30,
+                write_timeout=30,
+                pool_timeout=30,
+            ))
+            logger.info("Telegram proxy configured", proxy=proxy)
+        else:
+            # Configure connection settings
+            builder.connect_timeout(30)
+            builder.read_timeout(30)
+            builder.write_timeout(30)
+            builder.pool_timeout(30)
 
         self.app = builder.build()
 

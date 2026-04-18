@@ -243,6 +243,11 @@ class Settings(BaseSettings):
     debug: bool = Field(False, description="Enable debug mode")
     development_mode: bool = Field(False, description="Enable development features")
 
+    # Proxy settings
+    telegram_proxy_url: Optional[str] = Field(
+        None, description="Proxy URL for Telegram API connections (e.g. socks5://127.0.0.1:7890)"
+    )
+
     # Webhook settings (optional)
     webhook_url: Optional[str] = Field(None, description="Webhook URL for bot")
     webhook_port: int = Field(8443, description="Webhook port")
